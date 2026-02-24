@@ -1,0 +1,63 @@
+<h2>Calculadora Evoluída</h2>
+
+<input type="number" id="num1" placeholder="Primeiro número">
+
+<select id="operacao">
+    <option value="soma">+</option>
+    <option value="subtracao">−</option>
+    <option value="multiplicacao">×</option>
+    <option value="divisao">÷</option>
+</select>
+
+<input type="number" id="num2" placeholder="Segundo número">
+<br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado" style="font-weight: bold;"></p>
+
+<script>
+    // 1.1: Funções para as quatro operações
+    function calcular() {
+        // Captura dos elementos
+        const input1 = document.getElementById("num1");
+        const input2 = document.getElementById("num2");
+        const op = document.getElementById("operacao").value;
+        const display = document.getElementById("resultado");
+
+        // 1.3: Validação de campos vazios
+        if (input1.value === "" || input2.value === "") {
+            display.innerText = "Erro: Por favor, preencha ambos os números.";
+            display.style.color = "red";
+            return; // Interrompe a execução
+        }
+
+        const n1 = Number(input1.value);
+        const n2 = Number(input2.value);
+        let resultado;
+
+        // Lógica da operação
+        switch (op) {
+            case "soma":
+                resultado = n1 + n2;
+                break;
+            case "subtracao":
+                resultado = n1 - n2;
+                break;
+            case "multiplicacao":
+                resultado = n1 * n2;
+                break;
+            case "divisao":
+                // Validação extra: divisão por zero
+                if (n2 === 0) {
+                    display.innerText = "Erro: Divisão por zero não permitida.";
+                    return;
+                }
+                resultado = n1 / n2;
+                break;
+        }
+
+        
+        display.innerText = "Resultado: " + resultado;
+    }
+</script>
